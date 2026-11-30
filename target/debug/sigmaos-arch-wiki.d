@@ -1,1 +1,0 @@
-/home/aaryansinghchauhan/sigmaos-work/SigmaOS-arch-wiki/target/debug/sigmaos-arch-wiki: /home/aaryansinghchauhan/sigmaos-work/SigmaOS-arch-wiki/src/lib.rs /home/aaryansinghchauhan/sigmaos-work/SigmaOS-arch-wiki/src/main.rs

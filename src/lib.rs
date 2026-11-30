@@ -104,6 +104,52 @@ mod tests {
     }
 
     #[test]
+    fn test_get_page() {
+        let mut manager = WikiManager::new();
+        let page = WikiPage {
+            title: "Test".to_string(),
+            content: "Test content".to_string(),
+            category: "General".to_string(),
+            updated_at: chrono::Utc::now().to_rfc3339(),
+        };
+        manager.add_page(page);
+        assert!(manager.get_page("Test").is_some());
+        assert!(manager.get_page("Nonexistent").is_none());
+    }
+
+    #[test]
+    fn test_list_by_category() {
+        let mut manager = WikiManager::new();
+        let page1 = WikiPage {
+            title: "Page1".to_string(),
+            content: "Content1".to_string(),
+            category: "General".to_string(),
+            updated_at: chrono::Utc::now().to_rfc3339(),
+        };
+        let page2 = WikiPage {
+            title: "Page2".to_string(),
+            content: "Content2".to_string(),
+            category: "Technical".to_string(),
+            updated_at: chrono::Utc::now().to_rfc3339(),
+        };
+        let page3 = WikiPage {
+            title: "Page3".to_string(),
+            content: "Content3".to_string(),
+            category: "General".to_string(),
+            updated_at: chrono::Utc::now().to_rfc3339(),
+        };
+        manager.add_page(page1);
+        manager.add_page(page2);
+        manager.add_page(page3);
+
+        let general_pages = manager.list_by_category("General");
+        assert_eq!(general_pages.len(), 2);
+
+        let technical_pages = manager.list_by_category("Technical");
+        assert_eq!(technical_pages.len(), 1);
+    }
+
+    #[test]
     fn test_persistence() {
         let mut manager = WikiManager::new();
         let page = WikiPage {
@@ -118,5 +164,49 @@ mod tests {
         let manager2 = WikiManager::load_from(&path).unwrap();
         assert_eq!(manager2.pages.len(), 1);
         std::fs::remove_file(path).ok();
+    }
+
+    #[test]
+    fn test_load_nonexistent_file() {
+        let path = PathBuf::from("/tmp/nonexistent-arch-wiki.json");
+        let manager = WikiManager::load_from(&path).unwrap();
+        assert_eq!(manager.pages.len(), 0);
+    }
+
+    #[test]
+    fn test_save_creates_directories() {
+        let mut manager = WikiManager::new();
+        let page = WikiPage {
+            title: "Test".to_string(),
+            content: "Test content".to_string(),
+            category: "General".to_string(),
+            updated_at: chrono::Utc::now().to_rfc3339(),
+        };
+        manager.add_page(page);
+        let path = PathBuf::from("/tmp/nested/dir/arch-wiki.json");
+        manager.save_to(&path).unwrap();
+        assert!(path.exists());
+        std::fs::remove_file(path).ok();
+    }
+
+    #[test]
+    fn test_duplicate_page_overwrites() {
+        let mut manager = WikiManager::new();
+        let page1 = WikiPage {
+            title: "Test".to_string(),
+            content: "Content1".to_string(),
+            category: "General".to_string(),
+            updated_at: chrono::Utc::now().to_rfc3339(),
+        };
+        let page2 = WikiPage {
+            title: "Test".to_string(),
+            content: "Content2".to_string(),
+            category: "Technical".to_string(),
+            updated_at: chrono::Utc::now().to_rfc3339(),
+        };
+        manager.add_page(page1);
+        manager.add_page(page2);
+        assert_eq!(manager.pages.len(), 1);
+        assert_eq!(manager.get_page("Test").unwrap().content, "Content2");
     }
 }
