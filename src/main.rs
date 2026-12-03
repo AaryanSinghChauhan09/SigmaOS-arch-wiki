@@ -4,19 +4,19 @@ use std::env;
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = env::args().skip(1).collect();
     if args.is_empty() {
-        eprintln!("usage: sigmaos-arch-wiki <command>");
+        eprintln!("usage: sigmaos-wiki-client <command>");
         eprintln!("commands: add get list-category save load");
         return Ok(());
     }
 
-    let mut manager = sigmaos_arch_wiki::WikiManager::new();
+    let mut manager = sigmaos_wiki_client::WikiManager::new();
 
     match args[0].as_str() {
         "add" => {
             if args.len() < 4 {
-                return Err("usage: sigmaos-arch-wiki add <title> <category> <content>".into());
+                return Err("usage: sigmaos-wiki-client add <title> <category> <content>".into());
             }
-            let page = sigmaos_arch_wiki::WikiPage {
+            let page = sigmaos_wiki_client::WikiPage {
                 title: args[1].clone(),
                 content: args[3].clone(),
                 category: args[2].clone(),
@@ -27,7 +27,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         "get" => {
             if args.len() != 2 {
-                return Err("usage: sigmaos-arch-wiki get <title>".into());
+                return Err("usage: sigmaos-wiki-client get <title>".into());
             }
             if let Some(page) = manager.get_page(&args[1]) {
                 println!("title: {}", page.title);
@@ -39,20 +39,20 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         "list-category" => {
             if args.len() != 2 {
-                return Err("usage: sigmaos-arch-wiki list-category <category>".into());
+                return Err("usage: sigmaos-wiki-client list-category <category>".into());
             }
             for page in manager.list_by_category(&args[1]) {
                 println!("{}", page.title);
             }
         }
         "save" => {
-            let path = sigmaos_arch_wiki::WikiManager::state_path();
+            let path = sigmaos_wiki_client::WikiManager::state_path();
             manager.save_to(&path)?;
             println!("wiki saved to {}", path.display());
         }
         "load" => {
-            let path = sigmaos_arch_wiki::WikiManager::state_path();
-            manager = sigmaos_arch_wiki::WikiManager::load_from(&path)?;
+            let path = sigmaos_wiki_client::WikiManager::state_path();
+            manager = sigmaos_wiki_client::WikiManager::load_from(&path)?;
             println!(
                 "wiki loaded from {} ({} pages)",
                 path.display(),

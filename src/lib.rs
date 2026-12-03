@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! SigmaOS arch-wiki - Arch wiki documentation management.
+//! SigmaOS wiki-client - SigmaOS wiki documentation management.
 #![forbid(unsafe_code)]
 
 use serde::{Deserialize, Serialize};
@@ -54,7 +54,7 @@ impl WikiManager {
                 p.push(".local/state");
                 p
             });
-        base.join("sigmaos/arch-wiki.json")
+        base.join("sigmaos/wiki-client.json")
     }
 
     pub fn save_to(&self, path: &PathBuf) -> Result<(), String> {
@@ -171,7 +171,7 @@ mod tests {
             updated_at: chrono::Utc::now().to_rfc3339(),
         };
         manager.add_page(page);
-        let path = PathBuf::from("/tmp/test-arch-wiki.json");
+        let path = PathBuf::from("/tmp/test-wiki-client.json");
         manager.save_to(&path).unwrap();
         let manager2 = WikiManager::load_from(&path).unwrap();
         assert_eq!(manager2.pages.len(), 1);
@@ -180,7 +180,7 @@ mod tests {
 
     #[test]
     fn test_load_nonexistent_file() {
-        let path = PathBuf::from("/tmp/nonexistent-arch-wiki.json");
+        let path = PathBuf::from("/tmp/nonexistent-wiki-client.json");
         let manager = WikiManager::load_from(&path).unwrap();
         assert_eq!(manager.pages.len(), 0);
     }
@@ -195,7 +195,7 @@ mod tests {
             updated_at: chrono::Utc::now().to_rfc3339(),
         };
         manager.add_page(page);
-        let path = PathBuf::from("/tmp/nested/dir/arch-wiki.json");
+        let path = PathBuf::from("/tmp/nested/dir/wiki-client.json");
         manager.save_to(&path).unwrap();
         assert!(path.exists());
         std::fs::remove_file(path).ok();

@@ -1,13 +1,13 @@
-# SigmaOS-arch-wiki
+# SigmaOS-wiki-client
 
-SigmaOS arch-wiki component - Arch wiki documentation management.
+SigmaOS wiki-client component - SigmaOS wiki documentation management.
 
 ## Features
 
 - Wiki page management with category organization
 - Page content storage with timestamps
 - Category-based page listing
-- JSON persistence at `$XDG_STATE_HOME/sigmaos/arch-wiki.json`
+- JSON persistence at `$XDG_STATE_HOME/sigmaos/wiki-client.json`
 
 ## Build & Test
 
@@ -21,11 +21,11 @@ cargo fmt --check
 ## CLI Usage
 
 ```sh
-sigmaos-arch-wiki add <title> <category> <content>
-sigmaos-arch-wiki get <title>
-sigmaos-arch-wiki list-category <category>
-sigmaos-arch-wiki save
-sigmaos-arch-wiki load
+sigmaos-wiki-client add <title> <category> <content>
+sigmaos-wiki-client get <title>
+sigmaos-wiki-client list-category <category>
+sigmaos-wiki-client save
+sigmaos-wiki-client load
 ```
 
 ## License

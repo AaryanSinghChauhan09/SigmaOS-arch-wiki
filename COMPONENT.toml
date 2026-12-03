@@ -1,9 +1,9 @@
 [component]
-name = "arch-wiki"
+name = "wiki-client"
 version = "0.1.0"
-description = "SigmaOS arch-wiki component - Arch wiki documentation management"
+description = "SigmaOS wiki-client component - SigmaOS wiki documentation management"
 license = "GPL-3.0-or-later"
 category = "System"
-keywords = ["arch", "wiki", "documentation", "management"]
-homepage = "https://github.com/AaryanSinghChauhan09/SigmaOS-arch-wiki"
-repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-arch-wiki.git"
+keywords = ["sigmaos", "wiki", "documentation", "management"]
+homepage = "https://github.com/AaryanSinghChauhan09/SigmaOS-wiki-client"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-wiki-client.git"

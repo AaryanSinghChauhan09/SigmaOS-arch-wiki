@@ -1,16 +1,16 @@
 [package]
-name = "sigmaos_arch_wiki"
+name = "sigmaos_wiki_client"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS arch-wiki component - Arch wiki documentation management"
+description = "SigmaOS wiki-client component - SigmaOS wiki documentation management"
 
 [lib]
-name = "sigmaos_arch_wiki"
+name = "sigmaos_wiki_client"
 path = "src/lib.rs"
 
 [[bin]]
-name = "sigmaos-arch-wiki"
+name = "sigmaos-wiki-client"
 path = "src/main.rs"
 
 [dependencies]

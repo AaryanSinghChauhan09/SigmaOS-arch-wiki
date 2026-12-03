@@ -1,4 +1,4 @@
-# AGENTS.md — SigmaOS-arch-wiki
+# AGENTS.md — SigmaOS-wiki-client
 
 Machine-readable rules for AI agents working in this repository.
 
@@ -25,9 +25,9 @@ cargo fmt --check
 ## Current Working & Connection Status
 
 **Status**: Stable and operational
-**Purpose**: Arch wiki documentation management for system documentation
+**Purpose**: SigmaOS wiki documentation management for system documentation
 **Interconnects with**:
-- SigmaOS-arch-news (news article linking)
+- SigmaOS-sigmaos-news (news article linking)
 - SigmaOS-help (inline help system)
 - SigmaOS-man-pages (man page generation)
 - SigmaOS-documentation-generator (doc building)
@@ -43,6 +43,6 @@ cargo fmt --check
 ## Inspiration from Open Source Components
 
 Architecture inspired by:
-- Arch Linux Wiki (documentation system)
+- SigmaOS Wiki (documentation system)
 - Debian Wiki (category-based organization)
 - Gentoo Wiki (category tree structure)
